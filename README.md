@@ -34,3 +34,11 @@ internet nessa primeira execução.
 - `<Espaço>e`: abre ou fecha o Neo-tree
 
 O arquivo principal da configuração é `init.lua`.
+
+## C e C++
+
+O servidor `clangd` é habilitado em arquivos C/C++ e deve estar no PATH.
+No Arch, instale `clang`; no Fedora, `clang clang-tools-extra`.
+Para projetos com opções de compilação ou includes próprios, forneça
+`compile_commands.json` (CMake: `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`)
+ou `compile_flags.txt`. Arquivos simples também usam as opções padrão do clangd.

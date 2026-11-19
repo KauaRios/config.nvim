@@ -24,3 +24,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
   end,
 })
+
+-- Servidor LSP para C e C++
+vim.lsp.config("clangd", {
+  cmd = { "clangd", "--background-index" },
+  filetypes = { "c", "cpp", "objc", "objcpp" },
+  root_markers = { "compile_commands.json", "compile_flags.txt", ".clangd", ".git" },
+})
+vim.lsp.enable("clangd")
+
