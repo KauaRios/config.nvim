@@ -19,7 +19,6 @@ return {
             menu = {
                 auto_show = false,
             },
-
             ghost_text = {
                 enabled = true,
                 show_without_selection = true,
@@ -46,3 +45,4 @@ return {
         })
     end,
 }
+

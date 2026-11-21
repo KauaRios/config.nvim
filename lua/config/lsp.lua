@@ -9,8 +9,51 @@ vim.lsp.config("pyright", {
     ".git",
   },
 })
+-- Servidor LSP para Rust
+vim.lsp.config("rust_analyzer", {
+  cmd = { "rust-analyzer" },
 
+  filetypes = { "rust" },
+
+  root_markers = {
+    "Cargo.toml",
+    "rust-project.json",
+    ".git",
+  },
+})
+
+-- Servidor LSP para C e C++
+vim.lsp.config("clangd", {
+  cmd = { "clangd", "--background-index" },
+  filetypes = { "c", "cpp", "objc", "objcpp" },
+  root_markers = { "compile_commands.json", "compile_flags.txt", ".clangd", ".git" },
+})
+vim.lsp.enable("clangd")
+vim.lsp.enable("rust_analyzer")
 vim.lsp.enable("pyright")
+
+
+
+-- LSP JavaScript e TypeScript
+vim.lsp.config("ts_ls", {
+  cmd = { "typescript-language-server", "--stdio" },
+
+  filetypes = {
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+  },
+
+  root_markers = {
+    "package.json",
+    "tsconfig.json",
+    "jsconfig.json",
+    ".git",
+  },
+})
+
+vim.lsp.enable("ts_ls")
 
 -- Autocomplete nativo do Neovim
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -24,12 +67,3 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
   end,
 })
-
--- Servidor LSP para C e C++
-vim.lsp.config("clangd", {
-  cmd = { "clangd", "--background-index" },
-  filetypes = { "c", "cpp", "objc", "objcpp" },
-  root_markers = { "compile_commands.json", "compile_flags.txt", ".clangd", ".git" },
-})
-vim.lsp.enable("clangd")
-
