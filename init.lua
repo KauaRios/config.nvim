@@ -49,7 +49,7 @@ require("config.lsp")
     vim.opt.smartindent = true
 
     --colorscheme
-    vim.cmd.colorscheme("habamax")
+    vim.cmd.colorscheme("industry")
 
 
 

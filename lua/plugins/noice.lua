@@ -1,7 +1,8 @@
-return {
+return{
   {
     "folke/noice.nvim",
     event = "VeryLazy",
+    enabled=enabled,
 
     dependencies = {
       "MunifTanjim/nui.nvim",
