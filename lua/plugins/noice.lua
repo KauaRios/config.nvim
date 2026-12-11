@@ -1,22 +1,22 @@
 return{
-  {
-    "folke/noice.nvim",
-    event = "VeryLazy",
-    enabled=enabled,
+    {
+        "folke/noice.nvim",
+        event = "VeryLazy",
+        enabled=true,
 
-    dependencies = {
-      "MunifTanjim/nui.nvim",
-      "rcarriga/nvim-notify",
+        dependencies = {
+            "MunifTanjim/nui.nvim",
+            "rcarriga/nvim-notify",
+        },
+
+        opts = {
+            cmdline = {
+                view = "cmdline_popup",
+            },
+
+            messages = {
+                enabled = false,
+            },
+        },
     },
-
-    opts = {
-      cmdline = {
-        view = "cmdline_popup",
-      },
-
-      messages = {
-        enabled = false,
-      },
-    },
-  },
 }

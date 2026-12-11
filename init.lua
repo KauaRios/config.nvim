@@ -35,6 +35,7 @@ vim.keymap.set("x", "<A-k>", ":m '<-2<CR>gv=gv", {
 
 
 
+
 vim.keymap.set('n','<leader>g',builtin.live_grep,{desc="Busca texto"})
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
@@ -49,7 +50,7 @@ vim.opt.softtabstop = 4
 vim.opt.smartindent = true
 
 --colorscheme
-vim.cmd.colorscheme("wildcharm")
+vim.cmd.colorscheme("pablo")
 vim.api.nvim_create_autocmd("FileType",
 { pattern = "*",
 callback = function() vim.opt_local.formatoptions:remove({ "c",
