@@ -50,13 +50,14 @@ vim.opt.softtabstop = 4
 vim.opt.smartindent = true
 
 --colorscheme
-vim.cmd.colorscheme("pablo")
+vim.cmd.colorscheme("noir_red")
 vim.api.nvim_create_autocmd("FileType",
 { pattern = "*",
 callback = function() vim.opt_local.formatoptions:remove({ "c",
-"r",
-"o" }) end,
+    "r",
+    "o" }) end,
 })
+
 
 
 
