@@ -8,7 +8,7 @@ vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Alternar e
 
 
 -- telescope configuration
-local builtin=require('telescope.builtin')
+local builtin=('telescope.builtin')
 vim.keymap.set('n', '<leader>f',builtin.find_files,{desc="Busca Arquivos"})
 
 vim.keymap.set("i", "<C-c>", "<Esc>", {
@@ -50,14 +50,13 @@ vim.opt.softtabstop = 4
 vim.opt.smartindent = true
 
 --colorscheme
-vim.cmd.colorscheme("noir_red")
+vim.cmd.colorscheme("cor_atual")
 vim.api.nvim_create_autocmd("FileType",
 { pattern = "*",
 callback = function() vim.opt_local.formatoptions:remove({ "c",
     "r",
     "o" }) end,
 })
-
 
 
 
