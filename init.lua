@@ -17,17 +17,18 @@ vim.keymap.set("i", "<C-c>", "<Esc>", {
 })
 
 
-
+--configs de terminal no nvim
 vim.keymap.set("n", "<leader>t", function() vim.cmd("botright 12split | terminal") end, { desc = "Abrir terminal embaixo", })
+vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Sair do modo terminal" })
 
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
-
 
 vim.keymap.set("x", "<A-j>", ":m '>+1<CR>gv=gv", {
     desc = "Mover linhas para baixo",
     silent = true,
 })
+
 vim.keymap.set("x", "<A-k>", ":m '<-2<CR>gv=gv", {
     desc = "Mover linhas para cima",
     silent = true,
@@ -59,6 +60,7 @@ callback = function() vim.opt_local.formatoptions:remove({ "c",
 })
 
 
+-- comando para ativar Guias de identaçao
 vim.api.nvim_create_user_command("Indent", function()
     if Snacks.indent.enabled then
         Snacks.indent.disable()    
@@ -67,6 +69,10 @@ vim.api.nvim_create_user_command("Indent", function()
     end
 end, { desc = "Ligar/desligar guias de indentação" })
 
+--comando para salvar rapido caso eu Digite errado
+vim.api.nvim_create_user_command("W",  "w<bang>",  { bang = true })
+vim.api.nvim_create_user_command("Wa", "wa<bang>", { bang = true })
+vim.api.nvim_create_user_command("WA", "wa<bang>", { bang = true })
 
 
 
