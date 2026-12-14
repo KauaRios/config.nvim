@@ -8,7 +8,7 @@ vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Alternar e
 
 
 -- telescope configuration
-local builtin=('telescope.builtin')
+local builtin=require('telescope.builtin')
 vim.keymap.set('n', '<leader>f',builtin.find_files,{desc="Busca Arquivos"})
 
 vim.keymap.set("i", "<C-c>", "<Esc>", {
@@ -49,7 +49,7 @@ vim.opt.softtabstop = 4
 -- Indentação automática
 vim.opt.smartindent = true
 
---colorscheme
+-- colorscheme
 vim.cmd.colorscheme("cor_atual")
 vim.api.nvim_create_autocmd("FileType",
 { pattern = "*",
@@ -58,6 +58,14 @@ callback = function() vim.opt_local.formatoptions:remove({ "c",
     "o" }) end,
 })
 
+
+vim.api.nvim_create_user_command("Indent", function()
+    if Snacks.indent.enabled then
+        Snacks.indent.disable()    
+    else                         
+        Snacks.indent.enable()  
+    end
+end, { desc = "Ligar/desligar guias de indentação" })
 
 
 
