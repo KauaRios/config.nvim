@@ -1,11 +1,7 @@
 require("config.lazy")
 require("config.lsp")
 
-
 vim.opt.relativenumber=true
--- Abre ou fecha a árvore lateral.
-vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Alternar explorador de arquivos" })
-
 
 -- telescope configuration
 local builtin=require('telescope.builtin')
@@ -21,8 +17,8 @@ vim.keymap.set("i", "<C-c>", "<Esc>", {
 vim.keymap.set("n", "<leader>t", function() vim.cmd("botright 12split | terminal") end, { desc = "Abrir terminal embaixo", })
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Sair do modo terminal" })
 
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
+vim.keymap.set("n", "<C-d>", "<C-d>zz")
 
 vim.keymap.set("x", "<A-j>", ":m '>+1<CR>gv=gv", {
     desc = "Mover linhas para baixo",
@@ -42,7 +38,7 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 
 -- identação
 -- Indentação padrão
-vim.opt.expandtab = true 
+vim.opt.expandtab = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.autoindent = true
