@@ -16,6 +16,11 @@ return {
 
         -- Autocomplete estilo Fish
         completion = {
+            accept = {
+                auto_brackets = {
+                    enabled = true,
+                },
+            },
             menu = {
                 auto_show = false,
             },
