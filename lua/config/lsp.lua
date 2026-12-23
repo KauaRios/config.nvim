@@ -55,6 +55,38 @@ vim.lsp.config("ts_ls", {
 
 vim.lsp.enable("ts_ls")
 
+-- Servidor LSP para Lua (Neovim, Hyprland e scripts)
+vim.lsp.config("lua_ls", {
+  cmd = { "lua-language-server" },
+  filetypes = { "lua" },
+  root_markers = {
+    ".luarc.json",
+    ".luarc.jsonc",
+    ".stylua.toml",
+    "stylua.toml",
+    ".git",
+  },
+  settings = {
+    Lua = {
+      runtime = {
+        version = "LuaJIT",
+      },
+      diagnostics = {
+        globals = { "vim", "hl" },
+      },
+      workspace = {
+        checkThirdParty = false,
+        library = { vim.env.VIMRUNTIME },
+      },
+      telemetry = {
+        enable = false,
+      },
+    },
+  },
+})
+
+vim.lsp.enable("lua_ls")
+
 -- Autocomplete nativo do Neovim
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
