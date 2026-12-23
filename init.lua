@@ -3,6 +3,7 @@ require("config.lsp")
 
 vim.opt.relativenumber=true
 
+
 -- telescope configuration
 local builtin=require('telescope.builtin')
 vim.keymap.set('n', '<leader>f',builtin.find_files,{desc="Busca Arquivos"})
@@ -11,6 +12,7 @@ vim.keymap.set("i", "<C-c>", "<Esc>", {
     desc = "Voltar ao modo normal",
     silent = true,
 })
+
 
 
 --configs de terminal no nvim
@@ -32,9 +34,10 @@ vim.keymap.set("x", "<A-k>", ":m '<-2<CR>gv=gv", {
 
 
 
-
 vim.keymap.set('n','<leader>g',builtin.live_grep,{desc="Busca texto"})
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+
+
 
 -- identação
 -- Indentação padrão

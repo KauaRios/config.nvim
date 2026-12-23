@@ -33,6 +33,14 @@ return {
             harpoon:list():select(4)
         end, { desc = "Harpoon: ir para arquivo 4" })
 
+        vim.keymap.set("n", "<leader>5", function()
+            harpoon:list():select(5)
+        end, { desc = "Harpoon: ir para arquivo 5" })
+
+        vim.keymap.set("n", "<leader>6", function()
+            harpoon:list():select(6)
+        end, { desc = "Harpoon: ir para arquivo 6" })
+
         vim.keymap.set("n", "<leader>p", function()
             harpoon:list():prev()
         end, { desc = "Harpoon: arquivo anterior" })
