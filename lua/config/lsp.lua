@@ -1,3 +1,11 @@
+-- Passa as capabilities do blink.cmp para todos os servidores LSP.
+local ok_blink, blink = pcall(require, "blink.cmp")
+if ok_blink then
+  vim.lsp.config("*", {
+    capabilities = blink.get_lsp_capabilities(),
+  })
+end
+
 -- Servidor LSP para Python
 vim.lsp.config("pyright", {
   cmd = { "pyright-langserver", "--stdio" },
@@ -86,16 +94,3 @@ vim.lsp.config("lua_ls", {
 })
 
 vim.lsp.enable("lua_ls")
-
--- Autocomplete nativo do Neovim
-vim.api.nvim_create_autocmd("LspAttach", {
-  callback = function(args)
-    local client = vim.lsp.get_client_by_id(args.data.client_id)
-
-    if client and client:supports_method("textDocument/completion") then
-      vim.lsp.completion.enable(true, client.id, args.buf, {
-        autotrigger = false,
-      })
-    end
-  end,
-})
