@@ -49,7 +49,7 @@ end
 local bg          = "#0a0a0c"
 local bg_alt      = "#111115"
 local fg          = "#e4e4e7"
-local muted       = "#62626e"
+local muted       = "#848a9c"
 local accent      = read_theme_accent("#e63946")
 local accent_soft = mix(accent, "#ffffff", 0.28)
 local accent_pale = mix(accent, fg, 0.62)
@@ -57,15 +57,16 @@ local bg_visual   = mix(bg, accent, 0.22)
 local border      = mix(bg, accent, 0.28)
 local status_bg   = mix(bg, accent, 0.08)
 
-set(0, "Normal",         { fg = fg, bg = bg })
+set(0, "Normal",         { fg = fg, bg = "NONE" })
+set(0, "NormalNC",       { fg = fg, bg = "NONE" })
 set(0, "NormalFloat",    { fg = fg, bg = bg_alt })
 set(0, "FloatBorder",    { fg = accent, bg = bg_alt })
 set(0, "CursorLine",     { bg = bg_alt })
 set(0, "Visual",         { bg = bg_visual })
-set(0, "LineNr",         { fg = muted })
+set(0, "LineNr",         { fg = muted, bg = "NONE" })
 set(0, "CursorLineNr",   { fg = accent, bold = true })
-set(0, "SignColumn",     { bg = bg })
-set(0, "EndOfBuffer",    { fg = "#1e1e24" })
+set(0, "SignColumn",     { bg = "NONE" })
+set(0, "EndOfBuffer",    { fg = "#2a2d3a", bg = "NONE" })
 set(0, "MatchParen",     { fg = accent, bg = bg_visual, bold = true })
 set(0, "Search",         { fg = bg, bg = accent })
 set(0, "IncSearch",      { fg = bg, bg = accent_soft, bold = true })

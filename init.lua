@@ -15,7 +15,7 @@ end, { desc = "Busca texto" })
 
 vim.keymap.set("i", "<C-c>", "<Esc>", {
     desc = "Voltar ao modo normal",
-    silent = true,
+    silent= true,
 })
 
 -- Configs de terminal no nvim
@@ -42,6 +42,10 @@ vim.keymap.set("x", "<A-k>", ":m '<-2<CR>gv=gv", {
     silent = true,
 })
 
+-- Manter seleção visual ao indentar
+vim.keymap.set("x", "<", "<gv", { desc = "Indentar para a esquerda mantendo seleção" })
+vim.keymap.set("x", ">", ">gv", { desc = "Indentar para a direita mantendo seleção" })
+
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 -- Indentação padrão
@@ -52,8 +56,20 @@ vim.opt.softtabstop = 4
 vim.opt.autoindent = true
 vim.opt.smartindent = true
 
--- Colorscheme
-vim.cmd.colorscheme("slate")
+-- Colorscheme (sincronizado automaticamente com o tema ativo do Ghostty)
+vim.cmd.colorscheme("noir_sync")
+
+-- Fundo transparente para mostrar o wallpaper do terminal (preserva fg do tema e fundo dos popups)
+local function set_transparent_bg()
+    for _, group in ipairs({ "Normal", "NormalNC", "SignColumn", "LineNr", "EndOfBuffer" }) do
+        local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+        hl.bg = nil
+        hl.ctermbg = nil
+        vim.api.nvim_set_hl(0, group, hl)
+    end
+end
+set_transparent_bg()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_transparent_bg })
 
 
 
@@ -80,5 +96,10 @@ end, { desc = "Ligar/desligar guias de indentação" })
 vim.api.nvim_create_user_command("W", "w<bang>", { bang = true })
 vim.api.nvim_create_user_command("Wa", "wa<bang>", { bang = true })
 vim.api.nvim_create_user_command("WA", "wa<bang>", { bang = true })
+
+
+
+
+
 
 
